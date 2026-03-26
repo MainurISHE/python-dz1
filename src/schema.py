@@ -1,11 +1,23 @@
 from datetime import datetime
-
 from pydantic import BaseModel
 
 
-class UserSchema(BaseModel):
-    id: int
+class ProductBase(BaseModel):
     name: str
-    age: int
-    gender: str = "female"
-    created_at: datetime | None = None
+    price: float
+
+
+class ProductCreate(ProductBase):
+    pass
+
+
+class ProductUpdate(ProductBase):
+    pass
+
+
+class ProductRead(ProductBase):
+    id: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
